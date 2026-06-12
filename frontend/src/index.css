@@ -1,0 +1,258 @@
+/* RideShare App Design System */
+:root {
+  --font-primary: 'Outfit', sans-serif;
+
+  /* HSL Colors */
+  --bg-main: hsl(220, 25%, 8%);
+  --bg-surface: hsla(220, 20%, 13%, 0.7);
+  --bg-surface-opaque: hsl(220, 20%, 13%);
+  --bg-card: hsla(220, 20%, 18%, 0.6);
+  --bg-card-hover: hsla(220, 20%, 24%, 0.7);
+  
+  --primary: hsl(263, 85%, 65%);
+  --primary-hover: hsl(263, 85%, 72%);
+  --primary-glow: hsla(263, 85%, 65%, 0.3);
+  
+  --secondary: hsl(190, 90%, 50%);
+  --secondary-hover: hsl(190, 90%, 60%);
+  --secondary-glow: hsla(190, 90%, 50%, 0.3);
+  
+  --text-main: hsl(220, 15%, 95%);
+  --text-muted: hsl(220, 10%, 65%);
+  --text-dark: hsl(220, 25%, 10%);
+  
+  --border-light: rgba(255, 255, 255, 0.08);
+  --border-focus: hsla(263, 85%, 65%, 0.5);
+  
+  --success: hsl(145, 80%, 45%);
+  --warning: hsl(40, 95%, 55%);
+  --danger: hsl(355, 85%, 55%);
+  
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.15);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.5);
+  
+  --glass-blur: blur(12px);
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-fast: all 0.15s ease;
+  
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 24px;
+}
+
+/* Global Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-primary);
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.5;
+  background-image: 
+    radial-gradient(at 10% 20%, hsla(263, 80%, 20%, 0.15) 0px, transparent 50%),
+    radial-gradient(at 90% 80%, hsla(190, 80%, 20%, 0.15) 0px, transparent 50%);
+  background-attachment: fixed;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-main);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-light);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+/* Typography & Links */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text-main);
+}
+
+a {
+  color: var(--secondary);
+  text-decoration: none;
+  transition: var(--transition-fast);
+}
+a:hover {
+  color: var(--secondary-hover);
+  text-shadow: 0 0 8px var(--secondary-glow);
+}
+
+/* Form inputs */
+input, select, textarea {
+  width: 100%;
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  color: var(--text-main);
+  font-family: var(--font-primary);
+  font-size: 0.95rem;
+  transition: var(--transition-smooth);
+  backdrop-filter: var(--glass-blur);
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px var(--primary-glow);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-bottom: 8px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 28px;
+  font-family: var(--font-primary);
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  border: none;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  text-align: center;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), hsl(280, 85%, 60%));
+  color: white;
+  box-shadow: 0 4px 15px var(--primary-glow);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px hsla(263, 85%, 65%, 0.5);
+  background: linear-gradient(135deg, var(--primary-hover), hsl(280, 85%, 68%));
+}
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  background: linear-gradient(135deg, var(--secondary), hsl(200, 90%, 45%));
+  color: var(--bg-main);
+  box-shadow: 0 4px 15px var(--secondary-glow);
+}
+.btn-secondary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px hsla(190, 90%, 50%, 0.5);
+  background: linear-gradient(135deg, var(--secondary-hover), hsl(200, 90%, 50%));
+}
+.btn-secondary:active {
+  transform: translateY(0);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--border-light);
+  color: var(--text-main);
+}
+.btn-outline:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--text-muted);
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: white;
+}
+.btn-danger:hover {
+  background: hsl(355, 85%, 62%);
+  box-shadow: 0 4px 15px rgba(235, 50, 60, 0.3);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* Glass Card layout */
+.card {
+  background: var(--bg-surface);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  box-shadow: var(--shadow-lg);
+  transition: var(--transition-smooth);
+}
+.card:hover {
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Layout helper */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.05); opacity: 0.8; }
+  100% { transform: scale(1); opacity: 0.5; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* Status Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.badge-requested { background: rgba(190, 90, 50, 0.15); color: var(--secondary); border: 1px solid rgba(190, 90, 50, 0.3); }
+.badge-accepted { background: rgba(263, 85, 65, 0.15); color: var(--primary); border: 1px solid rgba(263, 85, 65, 0.3); }
+.badge-started { background: rgba(40, 95, 55, 0.15); color: var(--warning); border: 1px solid rgba(40, 95, 55, 0.3); }
+.badge-completed { background: rgba(145, 80, 45, 0.15); color: var(--success); border: 1px solid rgba(145, 80, 45, 0.3); }
+.badge-cancelled { background: rgba(355, 85, 55, 0.15); color: var(--danger); border: 1px solid rgba(355, 85, 55, 0.3); }
+
+.badge-active { background: rgba(145, 80, 45, 0.15); color: var(--success); }
+.badge-blocked { background: rgba(355, 85, 55, 0.15); color: var(--danger); }
+.badge-pending { background: rgba(40, 95, 55, 0.15); color: var(--warning); }
+.badge-approved { background: rgba(145, 80, 45, 0.15); color: var(--success); }
+.badge-rejected { background: rgba(355, 85, 55, 0.15); color: var(--danger); }
